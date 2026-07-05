@@ -6,6 +6,11 @@ for instructions to keep up to date.
 
 ## Unreleased
 
+### Added
+
+- `fireeth tools fix-ordinals|fix-any-type|remove-gas-changes|fix-withdrawals|find-unknown-status`: new `--bundle-size` flag (default `100`) so these tools can operate on merged-blocks stores with non-100 bundle sizes.
+- New `--common-merged-blocks-bundle-size` flag and `fireeth tools resize-merged-blocks` command via `firehose-core` (see its changelog).
+
 - Bumped `substreams` to latest `develop`.
   - Server: `tier1` calls to hosted foundational stores now forward the `x-organization-id` identity header (alongside the existing trusted headers), so a store's internal trust-based listener can authorize the request without an end-user JWT. This fixes `Unauthenticated: required authorization token not found` errors when reading from hosted foundational stores resolved via the control-plane registry.
   - Server: foundational store calls that fail with authentication errors, organization id mismatch, or prolonged unreachability now bubble up to the user as a non-deterministic (uncached) error instead of retrying until the global deadline. Transient unavailability is still retried (~30s) to absorb blips and rolling restarts.
